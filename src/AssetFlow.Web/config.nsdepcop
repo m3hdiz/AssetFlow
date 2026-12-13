@@ -1,0 +1,45 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  NsDepCop enforces namespace dependency rules at compile time (https://github.com/realvizu/NsDepCop).
+  MinimalClean is a single project, so these rules stand in for the project references that keep
+  layers apart in the multi-project template. "Ns.*" matches Ns and all of its child namespaces.
+  Disallowed rules always win over Allowed rules.
+-->
+<NsDepCopConfig>
+    <Allowed From="*" To="*" />
+
+    <!-- Domain is the innermost layer: it must not depend on infrastructure, features, or app wiring. -->
+    <Disallowed From="AssetFlow.Web.Domain.*"
+                To="AssetFlow.Web.Infrastructure.*" />
+
+    <Disallowed From="AssetFlow.Web.Domain.*"
+                To="AssetFlow.Web.CartFeatures.*" />
+
+    <Disallowed From="AssetFlow.Web.Domain.*"
+                To="AssetFlow.Web.ProductFeatures.*" />
+
+    <Disallowed From="AssetFlow.Web.Domain.*"
+                To="AssetFlow.Web.Configurations.*" />
+
+    <!-- Feature slices depend on Domain abstractions, not Infrastructure implementations. -->
+    <Disallowed From="AssetFlow.Web.CartFeatures.*"
+                To="AssetFlow.Web.Infrastructure.*" />
+
+    <Disallowed From="AssetFlow.Web.ProductFeatures.*"
+                To="AssetFlow.Web.Infrastructure.*" />
+
+    <!-- Feature slices are independent of one another; share via Domain instead. -->
+    <Disallowed From="AssetFlow.Web.CartFeatures.*"
+                To="AssetFlow.Web.ProductFeatures.*" />
+
+    <Disallowed From="AssetFlow.Web.ProductFeatures.*"
+                To="AssetFlow.Web.CartFeatures.*" />
+
+    <!-- Orders are created from carts at checkout, but the Order aggregate must not depend on Cart. -->
+    <Disallowed From="AssetFlow.Web.Domain.OrderAggregate.*"
+                To="AssetFlow.Web.Domain.CartAggregate.*" />
+
+    <AnalyzerConfig>
+        <IssueKind Name="IllegalDependency" Severity="Error" />
+    </AnalyzerConfig>
+</NsDepCopConfig>
