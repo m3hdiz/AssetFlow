@@ -5,6 +5,7 @@ using AssetFlow.Web.ProductFeatures.List;
 using Microsoft.EntityFrameworkCore;
 
 namespace AssetFlow.Web.Infrastructure;
+
 public static class InfrastructureServiceExtensions
 {
   public static IServiceCollection AddInfrastructureServices(
@@ -22,8 +23,8 @@ public static class InfrastructureServiceExtensions
     services.AddDbContext<AppDbContext>((provider, options) =>
     {
       var eventDispatchInterceptor = provider.GetRequiredService<EventDispatchInterceptor>();
-      
-      options.UseSqlServer(connectionString);
+
+      options.UseNpgsql(connectionString);
       options.AddInterceptors(eventDispatchInterceptor);
     });
 

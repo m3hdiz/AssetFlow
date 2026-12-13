@@ -26,7 +26,7 @@ public class AppDbContextFactory : IDesignTimeDbContextFactory<AppDbContext>
     var connectionString = Environment.GetEnvironmentVariable("ConnectionStrings__AppDb")
                           ?? "Server=localhost,1433;Database=AppDb_Design;User ID=sa;Password=Your$tr0ngP@ss!;TrustServerCertificate=true"; // Default SQL Server connection for design-time
 
-    optionsBuilder.UseSqlServer(connectionString);
+    optionsBuilder.UseNpgsql(connectionString);
 
     return new AppDbContext(optionsBuilder.Options);
   }

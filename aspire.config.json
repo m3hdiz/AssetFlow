@@ -1,0 +1,5 @@
+{
+    "appHost": {
+        "path": "src\\AssetFlow.AspireHost\\AssetFlow.AspireHost.csproj"
+    }
+}

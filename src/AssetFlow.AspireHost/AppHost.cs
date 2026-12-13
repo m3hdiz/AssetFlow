@@ -3,11 +3,11 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
 // Add SQL Server container
-var sqlServer = builder.AddSqlServer("sqlserver")
-  .WithLifetime(ContainerLifetime.Persistent);
+var postgres = builder.AddPostgres("postgres").WithDataVolume();
 
 // Add the database
-var appDb = sqlServer.AddDatabase("AppDb");
+var appDb = postgres.AddDatabase("AppDb");
+
 
 // Papercut SMTP container for email testing
 var papercut = builder.AddContainer("papercut", "jijiechen/papercut", "latest")
@@ -26,7 +26,7 @@ var papercut = builder.AddContainer("papercut", "jijiechen/papercut", "latest")
   });
 
 // register the API project and link the DB
-builder.AddProject<Projects.AssetFlow_Web>("web")
+builder.AddDotnetProject("web", "../AssetFlow.Web/AssetFlow.Web.csproj")
       .WithEnvironment("ASPNETCORE_ENVIRONMENT", builder.Environment.EnvironmentName)
       .WithReference(appDb)
       .WaitFor(papercut)
